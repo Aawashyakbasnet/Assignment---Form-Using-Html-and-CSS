@@ -1,0 +1,296 @@
+:root {
+  --paper: #f7f5f0;
+  --ink: #191813;
+  --soft: #5c5850;
+  --quiet: #8b8578;
+  --faint: #a8a294;
+  --line: #e4dfd4;
+  --field-line: #e2ddd2;
+  --valid: 152 44% 31%;
+  --invalid: 5 66% 47%;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 96px; }
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--quiet);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow { margin: 48px 0 0; }
+
+h1 {
+  margin: 24px 0 0;
+  max-width: 720px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.7rem, 6vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.lead { max-width: 520px; margin: 28px 0 0; font-size: 14.5px; color: var(--soft); }
+
+.columns { display: grid; gap: 48px; margin-top: 48px; }
+
+@media (min-width: 1000px) {
+  .columns { grid-template-columns: 1fr minmax(0, 520px); gap: 64px; }
+}
+
+/* ---------- the notes column ---------- */
+.notes { border-top: 1px solid var(--line); }
+.notes > p { margin: 20px 0 0; font-size: 12.5px; color: #6b665c; }
+.notes ol { list-style: none; margin: 0; padding: 0; }
+
+.notes li {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e9e4d9;
+}
+
+.notes .n {
+  padding-top: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #b3ada0;
+}
+
+.notes h3 { margin: 0; font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; }
+.notes li p { margin: 6px 0 0; font-size: 12.5px; color: #6b665c; }
+
+code {
+  margin: 0 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #efece3;
+  color: #3f3b33;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+
+/* ---------- the form card ---------- */
+.card {
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--field-line);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(25, 24, 19, 0.04), 0 30px 60px -40px rgba(25, 24, 19, 0.25);
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.field { margin-bottom: 8px; }
+
+.field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+label { font-size: 12.5px; font-weight: 500; letter-spacing: -0.01em; }
+
+.hint {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+
+.control {
+  width: 100%;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.control::placeholder { color: #b6b0a2; }
+.control:focus { border-color: var(--ink); }
+
+.error {
+  margin: 6px 0 0;
+  min-height: 15px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: hsl(var(--invalid));
+}
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.terms {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #4a463e;
+}
+
+.terms input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--ink);
+}
+
+button.submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 20px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f7f5f0;
+  background: var(--ink);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button.submit:hover { background: #000; }
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.foot button {
+  font: inherit;
+  font-size: 11.5px;
+  color: #6b665c;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #d6d0c3;
+  text-underline-offset: 4px;
+}
+
+/* ---------- the part that does the work ---------- */
+.control:user-valid { border-color: hsl(var(--valid) / 0.6); }
+.control:user-valid:focus {
+  border-color: hsl(var(--valid));
+  box-shadow: 0 0 0 4px hsl(var(--valid) / 0.1);
+}
+
+.control:user-invalid {
+  border-color: hsl(var(--invalid) / 0.75);
+  background-color: hsl(var(--invalid) / 0.03);
+}
+.control:user-invalid:focus {
+  border-color: hsl(var(--invalid));
+  box-shadow: 0 0 0 4px hsl(var(--invalid) / 0.1);
+}
+
+/* an untouched, still-empty field never reads as valid */
+input.control:placeholder-shown:user-valid {
+  border-color: var(--field-line);
+  box-shadow: none;
+}
+
+/* ---------- the success state ---------- */
+.done { display: none; }
+.card.is-done form { display: none; }
+.card.is-done .done { display: block; }
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: hsl(var(--valid) / 0.1);
+  color: hsl(var(--valid));
+  font-size: 20px;
+}
+
+.done h2 {
+  margin: 20px 0 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+}
+
+.done p { margin: 8px 0 0; font-size: 13.5px; color: var(--soft); }
+
+dl { margin: 24px 0 0; border-top: 1px solid #eeebe3; border-bottom: 1px solid #eeebe3; }
+
+dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeebe3;
+}
+
+dl > div:last-child { border-bottom: 0; }
+
+dt {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+
+dd { margin: 0; font-size: 13px; }
